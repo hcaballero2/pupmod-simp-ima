@@ -4,5 +4,5 @@ AssertFileNotEmpty=/etc/ima/policy.conf
 
 [Service]
 Type=oneshot
-ExecStart='/bin/cat /etc/ima/policy.conf > /sys/kernel/security/ima/policy'
+ExecStart=/bin/sh -c '/bin/cat /etc/ima/policy.conf > /sys/kernel/security/ima/policy'
 StandardOutput=journal

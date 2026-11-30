@@ -48,6 +48,8 @@
 # @param dont_watch_initrc_var_log_t
 # @param dont_watch_rpm_var_cache_t
 # @param dont_watch_puppet_log_t
+#   Defaults to `false` on EL10 and later, where the `puppet_log_t` SELinux
+#   type does not exist in the policy.
 # @param dont_watch_auditd_log_t
 # @param dont_watch_auth_cache_t
 # @param dont_watch_fsadm_log_t
@@ -91,7 +93,7 @@ class ima::policy (
   Boolean       $dont_watch_cgroup           = true,
   Boolean       $dont_watch_initrc_var_log_t = true,
   Boolean       $dont_watch_rpm_var_cache_t  = true,
-  Boolean       $dont_watch_puppet_log_t     = true,
+  Boolean       $dont_watch_puppet_log_t     = Integer($facts['os']['release']['major']) < 10,
   Boolean       $dont_watch_auditd_log_t     = true,
   Boolean       $dont_watch_auth_cache_t     = true,
   Boolean       $dont_watch_fsadm_log_t      = true,

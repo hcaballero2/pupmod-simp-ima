@@ -443,9 +443,10 @@ Default value: `true`
 
 Data type: `Boolean`
 
+Defaults to `false` on EL10 and later, where the `puppet_log_t` SELinux
+type does not exist in the policy.
 
-
-Default value: `true`
+Default value: `Integer($facts['os']['release']['major']) < 10`
 
 ##### <a name="-ima--policy--dont_watch_auditd_log_t"></a>`dont_watch_auditd_log_t`
 

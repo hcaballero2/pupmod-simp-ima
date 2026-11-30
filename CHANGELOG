@@ -1,3 +1,9 @@
+* Mon Nov 30 2026 Hazel Caballero <hazel@sicura.us> - 1.1.1
+- Fix the `import_ima_rules.service` `ExecStart`, which was quoted so systemd
+  could not run it
+- Default `ima::policy::dont_watch_puppet_log_t` to `false` on EL10, where the
+  `puppet_log_t` SELinux type does not exist
+
 * Thu Oct 08 2026 Steven Pritchard <steve@sicura.us> - 1.1.0
 - Add support for OpenVox 9
 - Update metadata.json dependency ranges from the Forge

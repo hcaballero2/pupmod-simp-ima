@@ -8,7 +8,13 @@ describe 'ima::policy' do
       end
 
       let(:default_sample) do
-        File.read(File.expand_path('spec/files/default_ima_policy.conf'))
+        File.read(File.expand_path(fixture('default')))
+      end
+
+      # puppet_log_t does not exist on EL10, so it is not excluded there
+      def fixture(name)
+        el10 = facts.dig(:os, :release, :major).to_i >= 10
+        "spec/files/#{name}_ima_policy#{'_el10' if el10}.conf"
       end
 
       context 'with default params' do
@@ -19,7 +25,7 @@ describe 'ima::policy' do
           it { is_expected.to create_file('/etc/ima').with_ensure('directory') }
           it do
             is_expected.to create_file('/etc/ima/policy.conf')
-              .with_content(IO.read('spec/files/default_ima_policy.conf'))
+              .with_content(IO.read(fixture('default')))
           end
           it { is_expected.to create_exec('systemd_load_policy') }
 
@@ -48,7 +54,7 @@ describe 'ima::policy' do
           it { is_expected.to compile.with_all_deps }
           it do
             is_expected.to create_file('/etc/ima/policy.conf')
-              .with_content(IO.read('spec/files/selinux_ima_policy.conf'))
+              .with_content(IO.read(fixture('selinux')))
           end
         end
 
@@ -62,7 +68,7 @@ describe 'ima::policy' do
           it { is_expected.to compile.with_all_deps }
           it do
             is_expected.to create_file('/etc/ima/policy.conf')
-              .with_content(IO.read('spec/files/fsmagic_ima_policy.conf'))
+              .with_content(IO.read(fixture('fsmagic')))
           end
         end
 
@@ -76,7 +82,7 @@ describe 'ima::policy' do
           it { is_expected.to compile.with_all_deps }
           it do
             is_expected.to create_file('/etc/ima/policy.conf')
-              .with_content(IO.read('spec/files/custom_ima_policy.conf'))
+              .with_content(IO.read(fixture('custom')))
           end
         end
 
@@ -94,7 +100,7 @@ describe 'ima::policy' do
           it { is_expected.to compile.with_all_deps }
           it do
             is_expected.to create_file('/etc/ima/policy.conf')
-              .with_content(IO.read('spec/files/other_ima_policy.conf').chomp)
+              .with_content(IO.read(fixture('other')).chomp)
           end
         end
       end
