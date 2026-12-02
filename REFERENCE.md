@@ -347,6 +347,14 @@ kernel at boot, on nodes booted with `ima=on`.
 * `false` disables it
 * `undef` leaves its enabled state alone
 
+If the service is enabled, set `true` rather than leaving this undef:
+with undef, a policy change is also loaded at runtime, and the kernel
+appends it to the policy loaded at boot instead of replacing it.
+
+With `true`, a change to the policy takes effect at the next reboot,
+and a reboot notification is raised; the policy is not also loaded at
+runtime, because the kernel would append it to the one loaded at boot.
+
 A policy the kernel rejects makes the service fail; the node still
 boots. The policy is deliberately not written to `/etc/ima/ima-policy`,
 because systemd halts the boot when it cannot load that file. On EL10
