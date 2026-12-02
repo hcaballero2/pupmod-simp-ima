@@ -295,6 +295,7 @@ Manage IMA Policy
 The following parameters are available in the `ima::policy` class:
 
 * [`manage`](#-ima--policy--manage)
+* [`load_at_boot`](#-ima--policy--load_at_boot)
 * [`dont_watch_proc`](#-ima--policy--dont_watch_proc)
 * [`dont_watch_sysfs`](#-ima--policy--dont_watch_sysfs)
 * [`dont_watch_debugfs`](#-ima--policy--dont_watch_debugfs)
@@ -334,6 +335,25 @@ Manage IMA policy capability.  Setting to false will stop IMA policy
 services on the system.
 
 Default value: `true`
+
+##### <a name="-ima--policy--load_at_boot"></a>`load_at_boot`
+
+Data type: `Optional[Boolean]`
+
+Whether `import_ima_rules.service` loads `/etc/ima/policy.conf` into the
+kernel at boot, on nodes booted with `ima=on`.
+
+* `true` enables the service
+* `false` disables it
+* `undef` leaves its enabled state alone
+
+A policy the kernel rejects makes the service fail; the node still
+boots. The policy is deliberately not written to `/etc/ima/ima-policy`,
+because systemd halts the boot when it cannot load that file. On EL10
+with Secure Boot enabled, the kernel accepts only a signed policy, so
+this service cannot load the unsigned policy this class writes.
+
+Default value: `undef`
 
 ##### <a name="-ima--policy--dont_watch_proc"></a>`dont_watch_proc`
 

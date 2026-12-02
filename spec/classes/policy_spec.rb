@@ -28,6 +28,11 @@ describe 'ima::policy' do
               .with_content(IO.read(fixture('default')))
           end
           it { is_expected.to create_exec('systemd_load_policy') }
+          it do
+            is_expected.to create_service('import_ima_rules.service')
+              .with_ensure('stopped')
+              .without_enable
+          end
 
           context 'with ima enabled' do
             let(:facts) do
@@ -102,6 +107,15 @@ describe 'ima::policy' do
             is_expected.to create_file('/etc/ima/policy.conf')
               .with_content(IO.read(fixture('other')).chomp)
           end
+        end
+      end
+
+      [true, false].each do |value|
+        context "with load_at_boot = #{value}" do
+          let(:params) { { load_at_boot: value } }
+
+          it { is_expected.to compile.with_all_deps }
+          it { is_expected.to create_service('import_ima_rules.service').with_enable(value) }
         end
       end
 

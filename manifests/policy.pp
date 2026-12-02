@@ -12,6 +12,20 @@
 #   Manage IMA policy capability.  Setting to false will stop IMA policy
 #   services on the system.
 #
+# @param load_at_boot
+#   Whether `import_ima_rules.service` loads `/etc/ima/policy.conf` into the
+#   kernel at boot, on nodes booted with `ima=on`.
+#
+#   * `true` enables the service
+#   * `false` disables it
+#   * `undef` leaves its enabled state alone
+#
+#   A policy the kernel rejects makes the service fail; the node still
+#   boots. The policy is deliberately not written to `/etc/ima/ima-policy`,
+#   because systemd halts the boot when it cannot load that file. On EL10
+#   with Secure Boot enabled, the kernel accepts only a signed policy, so
+#   this service cannot load the unsigned policy this class writes.
+#
 # @param dont_watch_proc
 #   Disable IMA hashing of ``procfs`` filesystems
 #
@@ -80,6 +94,7 @@
 #
 class ima::policy (
   Boolean       $manage                      = true,
+  Optional[Boolean] $load_at_boot            = undef,
   Boolean       $dont_watch_proc             = true,
   Boolean       $dont_watch_sysfs            = true,
   Boolean       $dont_watch_debugfs          = true,
@@ -168,7 +183,7 @@ class ima::policy (
       }
       service { 'import_ima_rules.service':
         ensure  => stopped,
-        enable  => true,
+        enable  => $load_at_boot,
         require => File['/usr/lib/systemd/system/import_ima_rules.service']
       }
       exec { 'systemd_load_policy':

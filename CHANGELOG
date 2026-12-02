@@ -1,6 +1,6 @@
-* Mon Nov 30 2026 Hazel Caballero <hazel@sicura.us> - 1.1.1
-- Fix the `import_ima_rules.service` `ExecStart`, which was quoted so systemd
-  could not run it
+* Wed Dec 02 2026 Hazel Caballero <hazel@sicura.us> - 1.2.0
+- Add `ima::policy::load_at_boot` to load the IMA policy at boot through
+  `import_ima_rules.service`, which previously could not run or be enabled
 - Default `ima::policy::dont_watch_puppet_log_t` to `false` on EL10, where the
   `puppet_log_t` SELinux type does not exist
 
